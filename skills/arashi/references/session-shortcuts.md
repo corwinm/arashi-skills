@@ -44,6 +44,23 @@ aw switch --launch --ignore-configured-launcher feature-auth
 
 The detailed resolver and no-fallback policy live in [Switch and launch](commands/switch-and-launch.md).
 
+## Rex tabs
+
+Run inside a Rex pane. Rex supplies `rex` on the pane’s PATH, so an outer shell may lack the command.
+
+```bash
+command -v rex
+rex --autostart=false session inspect "$REX_BLOCK" --json
+
+# Existing worktree
+aw switch feature-auth --tab
+
+# New worktree
+aw create feature-search --tab
+```
+
+Check for `TERM_PROGRAM=rex` and the full live `REX_BLOCK` supplied by Rex. If either is missing or stale, open a fresh Rex pane and preserve its inherited PATH. Never substitute a session label or guess from focus. The new Rex window is a focused tab in the invoking session. Nested tmux and explicit launcher choices take precedence. Omit `--tab` for normal launch behavior. Arashi does not create independent Rex sessions. Check existing tabs and `aw list` before retrying an unconfirmed launch.
+
 ## tmux and sesh
 
 ```bash
