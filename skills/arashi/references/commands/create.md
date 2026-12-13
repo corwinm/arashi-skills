@@ -47,9 +47,11 @@ aw create feature/example --conflict REUSE_EXISTING --t3 --prompt-file task.md \
   --t3-provider codex --t3-model gpt-6.1-sol --t3-effort medium
 ```
 
+Avoid the managed T3 scratch root. Respect runtime limits and use a provider without a session mode override when approvals are required. After an uncertain project creation, a retry may start the task once T3 confirms the saved project ID at the exact checkout.
+
 An existing native receipt retains its saved provider/model/effort selection. Conflicting flags or Arashi user/workspace defaults block retry and require reconciliation; repeat the original overrides to preserve intent. T3 default changes do not replace the saved selection. A successful, active, or indeterminate receipt blocks blind duplication. Native retries reconcile saved project/thread identifiers; an uncertain task can only be confirmed by its saved message identifier, never resubmitted. A stale lock must be reconciled after its owning process stops; remove only that exact lock to allow reconciliation. Bridge-era receipts require manual reconciliation. Only when the original task was never accepted should you remove only the exact reported receipt and its stale `.lock` peer before a fresh handoff. Receipt-storage or auth/lock cleanup failure retains known remote success; never repeat a successful task. Arashi's unreclaimed sessions expire in five minutes.
 
-Upgrade the CLI and server together and run `aw doctor --t3`. Reconcile older native receipts manually. T3 0.1.15 passed macOS preview and create dry-run. Protocol 2 launch and recovery use fixtures. Live provider execution remains unverified. Transport/auth/discovery, native recovery, bridge-era receipts, and Windows ACL branches have automated coverage, but do not claim Windows, Linux, or mobile end-to-end validation without running it.
+Upgrade the CLI and server together and run `aw doctor --t3`. Reconcile older native receipts manually. T3 0.1.15 passed macOS preview and create dry-run. Codex completed a live protocol 2 create task on a disposable macOS server with `approval-required`. Lost replies were tested with fixtures. Transport/auth/discovery, native recovery, bridge-era receipts, and Windows ACL branches have automated coverage, but do not claim Windows, Linux, or mobile end-to-end validation without running it.
 
 ## Configuring Worktree Naming
 
