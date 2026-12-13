@@ -19,7 +19,7 @@ if (skillRootArgumentIndex >= 0 && !suppliedSkillRoot) {
 
 const expectedGuidance = [
   '"launch": "herdr"',
-  "`none`, `auto`, `sesh`, or `herdr`",
+  "`none`, `auto`, `sesh`, `herdr`, or `rex`",
   "independent `switch` boolean",
   "launch implies switch",
   "aw create feature-auth --launch",
@@ -27,7 +27,8 @@ const expectedGuidance = [
   "aw create feature-auth --herdr",
   "aw create feature-auth --no-launch",
   "aw create feature-auth --no-switch",
-  "`--sesh` or `--herdr` > `--launch` > `--no-launch` > matching configured `launch` > built-in `none`",
+  "aw create feature-auth --rex",
+  "`--tmux`, `--sesh`, `--herdr`, or `--rex` > `--launch` > `--no-launch` > matching configured `launch` > built-in `none`",
   "Terminal invocations use only `defaults.create`",
   "Editor-hosted invocations use only `defaults.editors.<host>.create`",
   "do not fall back to generic defaults or another editor host",
@@ -39,7 +40,7 @@ const expectedGuidance = [
 const expectedContract = {
   schemaVersion: 1,
   canonicalField: "defaults.create.launch",
-  modes: ["none", "auto", "sesh", "herdr"],
+  modes: ["none", "auto", "sesh", "herdr", "rex"],
   absentMode: "none",
   switch: {
     field: "defaults.create.switch",
@@ -73,7 +74,7 @@ const expectedContract = {
     "opposite-explicit-launchers",
     "invalid-values",
   ],
-  jsonRestrictedModes: ["auto", "sesh", "herdr"],
+  jsonRestrictedModes: ["auto", "sesh", "herdr", "rex"],
   failurePreservesCreatedWorktrees: true,
 };
 

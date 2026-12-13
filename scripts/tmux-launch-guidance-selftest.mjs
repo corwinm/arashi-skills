@@ -54,8 +54,8 @@ const requirements = new Map([
       "`--tmux --no-launch`",
       "`--tmux --no-switch`",
       "`--tmux` conflicts with `--cd`",
-      "`--sesh`, `--herdr`, `--vscode`, `--cursor`, or `--kiro`",
-      "create `--tmux` conflicts with `--sesh` or `--herdr`",
+      "`--sesh`, `--herdr`, `--rex`, `--vscode`, `--cursor`, or `--kiro`",
+      "create `--tmux` conflicts with `--sesh`, `--herdr`, or `--rex`",
       "JSON_UNSUPPORTED_FOR_MODE",
       "`launch` mode label",
       "`interactive-or-launch` mode label",
@@ -81,12 +81,12 @@ function validateSkill(root, label) {
   const commands = readFileSync(join(root, "references", "commands", "switch-and-launch.md"), "utf8");
   assert.match(
     commands,
-    /defaults\.switch\.mode[^\n]*`auto`, `cd`, `launch`, `sesh`, and `herdr`/,
+    /defaults\.switch\.mode[^\n]*`auto`, `cd`, `launch`, `sesh`, `herdr`, and `rex`/,
     `${label} must keep the configured switch vocabulary unchanged`
   );
   assert.match(
     commands,
-    /defaults\.create\.launch[^\n]*`none`, `auto`, `sesh`, and `herdr`/,
+    /defaults\.create\.launch[^\n]*`none`, `auto`, `sesh`, `herdr`, and `rex`/,
     `${label} must keep the configured create launch vocabulary unchanged`
   );
   assert.doesNotMatch(

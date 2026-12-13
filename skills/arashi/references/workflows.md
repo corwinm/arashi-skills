@@ -117,7 +117,7 @@ Inside a positively detected Kitty terminal, automatic switch and post-create la
 
 Managed Kitty is auto-detected only. Failure reports `LAUNCH_FAILED`, does not fall back, and preserves every successfully created worktree. The integration is live-only: it does not create or modify `.kitty-session` files, restore sessions, or clean up automatically. `aw remove` does not close Kitty windows or sessions.
 
-Use [Session shortcuts](session-shortcuts.md) when composing navigation with fzf, tmux, sesh, or Rex tabs. Session shortcuts do not replace command semantics.
+Use [Session shortcuts](session-shortcuts.md) when composing navigation with fzf, tmux, sesh, or Rex sessions and tabs. Session shortcuts do not replace command semantics.
 
 ## Finish, remove, or recover
 

@@ -21,6 +21,7 @@ If `aw --version` fails, follow the current installation instructions at https:/
 | fuzzy session shortcuts | fzf | `fzf --version` |
 | plain tmux launch | tmux plus an active tmux client or session | `tmux -V` and a non-empty `TMUX` value |
 | sesh integration | tmux context and sesh | `tmux -V`, a non-empty `TMUX` value, and `sesh --help` |
+| Rex session | Live Rex pane and identified app with Remote Control | `command -v rex` and [Rex checks](session-shortcuts.md#rex-sessions) |
 | Herdr launch | Herdr and a reachable Herdr session/server | `herdr --version`; default workspace launch also needs a non-bare main checkout |
 | managed Kitty launch | Kitty 0.43+ with remote control permitted by the user's policy | `kitten --version` and existing Kitty `allow_remote_control` and password policy |
 | editor-specific launch | The selected editor CLI | Verify the dynamically selected editor; do not assume another editor is interchangeable |
