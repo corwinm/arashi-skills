@@ -103,6 +103,8 @@ Default launch opens a new window or independent managed session. `--tab` is a o
 
 `switch --tab` expresses explicit launch intent. It overrides configured or contextual parent-shell `cd` and bypasses configured launcher defaults, so it uses automatic launcher resolution without another override. It conflicts only with explicit `--cd` and composes with canonical `--launch`, `--ignore-configured-launcher`, and launcher selectors such as `--vscode`, `--cursor`, `--kiro`, `--tmux`, `--sesh`, and `--herdr`; an explicit selector remains authoritative while `--tab` controls its disposition, and the selected adapter decides capability. `switch --tab --launch` and `switch --tab --ignore-configured-launcher` are compatible same-intent combinations. `switch --tab --json` returns `JSON_UNSUPPORTED_FOR_MODE` with `details.mode: "launch"` and exits `2`.
 
+For both commands, Rex participates only in automatic terminal selection for `--tab`, after explicit launchers and managed contexts (tmux, Herdr, cmux, an available integrated IDE, and managed Kitty). An unavailable automatic IDE does not block Rex. With `TERM_PROGRAM=rex`, Arashi requires the `rex` CLI on PATH and verifies the full live `REX_BLOCK` before opening a focused tab in that pane’s session. Ordinary launches and shell navigation are unchanged. See [Rex tabs](../session-shortcuts.md#rex-tabs) for checks and recovery.
+
 For create, the complete precedence examples are:
 
 ```bash
