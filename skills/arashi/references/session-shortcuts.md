@@ -35,7 +35,7 @@ aw switch feature-auth
 # force automatic launch while preserving a configured explicit launcher
 aw switch --launch feature-auth
 
-# bypass configured sesh/Herdr without independently forcing launch
+# bypass configured sesh/Herdr/Rex without independently forcing launch
 aw switch --ignore-configured-launcher feature-auth
 
 # force generic automatic launch
@@ -43,6 +43,15 @@ aw switch --launch --ignore-configured-launcher feature-auth
 ```
 
 The detailed resolver and no-fallback policy live in [Switch and launch](commands/switch-and-launch.md).
+
+## Rex sessions
+
+```bash
+aw switch feature-auth --rex
+aw create feature-search --rex
+```
+
+Each deliberate launch creates a fresh session at the selected or primary worktree. Keep the source session intact. No tmux or sesh is needed. Use a live Rex pane with a verified owner or matching full `REX_CLIENT` app ID. Never guess a client from attachment or change Remote Control settings. If selection fails, select the reported full ID manually or retry only the printed selection command. Inspect existing sessions before retrying uncertain creation.
 
 ## Rex tabs
 
@@ -59,7 +68,7 @@ aw switch feature-auth --tab
 aw create feature-search --tab
 ```
 
-Check for `TERM_PROGRAM=rex` and the full live `REX_BLOCK` supplied by Rex. If either is missing or stale, open a fresh Rex pane and preserve its inherited PATH. Never substitute a session label or guess from focus. The new Rex window is a focused tab in the invoking session. Nested tmux and explicit launcher choices take precedence. Omit `--tab` for normal launch behavior. Arashi does not create independent Rex sessions. Check existing tabs and `aw list` before retrying an unconfirmed launch.
+Check for `TERM_PROGRAM=rex` and the full live `REX_BLOCK` supplied by Rex. If either is missing or stale, open a fresh Rex pane and preserve its inherited PATH. Never substitute a session label or guess from focus. The new Rex window is a focused tab in the invoking session. Nested tmux and explicit launcher choices take precedence. Use `--rex --tab` to force a native tab even inside tmux without app control. Check existing tabs and `aw list` before retrying an unconfirmed launch.
 
 ## tmux and sesh
 
