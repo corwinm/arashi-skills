@@ -56,8 +56,8 @@ const requirements = new Map([
     [
       "aw switch --launch feature-auth",
       "aw switch --launch --ignore-configured-launcher feature-auth",
-      "`--launch` preserves a configured `sesh` or `herdr` launcher",
-      "`--ignore-configured-launcher` alone bypasses only a configured `sesh` or `herdr` launcher",
+      "`--launch` preserves a configured `sesh`, `herdr`, or `rex` launcher",
+      "`--ignore-configured-launcher` alone bypasses only a configured `sesh`, `herdr`, or `rex` launcher",
       "does not independently force or prevent parent-shell `cd`",
       "The exact generic automatic-launch request is `--launch --ignore-configured-launcher`",
     ],

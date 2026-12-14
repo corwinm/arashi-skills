@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "canonicalField": "defaults.switch.mode",
-  "modes": ["auto", "cd", "launch", "sesh", "herdr"],
+  "modes": ["auto", "cd", "launch", "sesh", "herdr", "rex"],
   "absentMode": "launch",
   "autoOrder": ["tmux", "herdr", "cmux", "ide", "kitty", "cd", "platform"],
   "legacyFields": ["defaults.switch.launchMode", "defaults.switch.launch_mode"]
