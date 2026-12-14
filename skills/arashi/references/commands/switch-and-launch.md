@@ -228,3 +228,9 @@ Canonical contract: `https://arashi.haphazard.dev/commands/switch/#hand-off-to-t
 ## Session Navigation (Optional)
 
 For tmux/sesh and worktree jump shortcuts, use [Session Shortcuts](../session-shortcuts.md).
+
+## Inspect and open T3 handoffs
+
+Use `aw doctor --t3-handoffs --path /path/to/checkout --json` to inspect local locks, saved IDs, phases and intents. Add `--t3-reconcile` only with authorization for temporary administrative reads. Explicitly repeat nondefault CLI and profile flags. Preserve locks until owner termination and reconciliation. Retry only the same pre-submission intent. Never resend accepted, uncertain or legacy tasks based on missing history. Leave unrelated receipts untouched.
+
+Use the returned hosted link in a client connected to that environment. Request `--t3-open` only for explicit host browser navigation. Report `navigation.reveal` separately from acceptance. No mobile selection is confirmed. Opening a thread sends no turn. Existing-thread submission is unsupported.

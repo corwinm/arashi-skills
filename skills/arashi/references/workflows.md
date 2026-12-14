@@ -40,7 +40,7 @@ When the initiating conversation must remain in main while work starts in a new 
 aw create feature/skill-integration --t3 --prompt-file task.md
 ```
 
-This runs on the repository/T3 host, uses the exact created parent checkout, defaults explicitly to full access, and opens no host UI. Report the returned workspace, permission, environment, project, thread, dispatch, and UI outcomes; the user manually selects the new thread in a connected desktop or mobile client. Preserve the created workspace after handoff failure and follow the safe-retry versus reconciliation result. See [Start a T3 Code task](commands/create.md#start-a-t3-code-task-in-the-exact-coordinated-workspace).
+This runs on the repository/T3 host, uses the exact created parent checkout or standalone worktree, defaults explicitly to full access, and opens no host UI by default. Use `--t3-open` only on explicit request. Inspect receipts with `aw doctor --t3-handoffs --path /path/to/checkout`. Report the returned workspace, permission, environment, project, thread, dispatch, and UI outcomes; the user follows the hosted link or selects the thread in a connected desktop or mobile client. Preserve the created workspace after handoff failure and follow the safe-retry versus reconciliation result. See [Start a T3 Code task](commands/create.md#start-a-t3-code-task-in-the-exact-coordinated-workspace).
 
 ## Standalone Repository Workflow
 
