@@ -12,6 +12,11 @@ const argumentIndex = process.argv.indexOf("--skill-root");
 const suppliedRoot = argumentIndex >= 0 ? process.argv[argumentIndex + 1] : undefined;
 if (argumentIndex >= 0 && !suppliedRoot) throw new Error("--skill-root requires a path");
 
+const inspectionPolicy = [
+  "Omit `--t3-cli` and `--t3-base-dir` for local inspection",
+  "Repeat the original nondefault overrides only with `--t3-reconcile`",
+];
+
 const requirements = new Map([
   [
     "references/commands/create.md",
@@ -32,6 +37,7 @@ const requirements = new Map([
       "UI mode is `none`",
       "objective, accepted constraints and decisions",
       "original conversation remains attached to its original checkout",
+      ...inspectionPolicy,
       "aw doctor --t3-handoffs",
       "--t3-reconcile",
       "--t3-open",
@@ -40,13 +46,13 @@ const requirements = new Map([
       "desktop or mobile client",
       "--conflict REUSE_EXISTING",
       "indeterminate receipt blocks blind duplication",
-      "remove only the exact reported receipt",
+      "Preserve the original receipt for every same-intent retry",
       "do not claim Windows, Linux, or mobile end-to-end validation",
     ],
   ],
   [
     "references/commands/switch-and-launch.md",
-    ["--t3-open", "--t3-handoffs", "--t3-reconcile", "navigation.reveal"],
+    [...inspectionPolicy, "--t3-open", "--t3-handoffs", "--t3-reconcile", "navigation.reveal"],
   ],
   [
     "references/workflows.md",
