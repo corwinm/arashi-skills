@@ -20,9 +20,10 @@ aw finish feature-auth
 Before cleanup:
 
 - Review every participant, including children on different branches, its HEAD/local changes/upstream/base, and the exact ordered removal and hook plan. Absent children do not participate.
+- Check `base.mode` and `base.oid`. Only a successful empty remote list on the meta repository selects local ancestry verification, without GitHub lookup. Use `meta.baseBranch` before workspace `baseBranch`. If omitted, select a full local branch ref interactively. Children and meta repositories with remotes still need remote evidence. Never substitute local evidence after a lookup or fetch failure or a missing `origin`.
 - Treat omitted bases, failed refreshes, incomplete history, and PR correlation as unknown—not proof. Never infer completion from cached refs or create-time overrides; ancestry proof does not detect later reverts.
 - Unknown completion needs a named target and interactive manual judgment, not an agent-supplied assertion. JSON/non-TTY cannot provide it, and a successful preview is not cleanup authorization.
-- Obtain separate discard consent for dirty/untracked/ignored files and unpublished or unknown upstream state. `--force` covers discard and removal confirmation only, never unknown completion or topology/identity blockers.
+- Obtain separate discard consent for dirty/untracked/ignored files and unpublished or unknown upstream state. A missing upstream alone needs no discard consent when local meta integration is proven. `--force` covers discard and removal confirmation only, never unknown completion or topology/identity blockers.
 - If revalidation or hooks fail, inspect the reported outcome and survivors before retrying. Hook side effects and partial removal have no rollback or cross-process atomicity guarantee.
 
 See the canonical [finish guide](https://arashi.haphazard.dev/commands/finish/) for evidence, revalidation, flags, and output details; [Work on a Change](https://arashi.haphazard.dev/workflows/change-lifecycle/) covers the wider workflow.
