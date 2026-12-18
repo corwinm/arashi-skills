@@ -72,7 +72,7 @@ Check for `TERM_PROGRAM=rex` and the full live `REX_BLOCK` supplied by Rex. If e
 
 ## sesh in local Rex
 
-Use `aw switch feature-auth --sesh` or `aw create feature-search --sesh` with sesh 2.36+ (2.x), a live Rex pane, the Rex CLI and Remote Control. The same rules apply to `defaults.switch.mode` and `defaults.create.launch` set to `sesh`. Nested tmux wins. Check for conflicting multiplexer pins. Never change permissions or settings automatically. Use local sessions only. Choose `--tab` alone for a native Rex tab. Explicit `--sesh --tab` outside tmux in Rex is unsupported.
+Use `aw switch feature-auth --sesh` or `aw create feature-search --sesh` with sesh 2.36+ (2.x), a live Rex pane, the Rex CLI and Remote Control. The same rules apply to `defaults.switch.mode` and `defaults.create.launch` set to `sesh`. Nested tmux wins. Check for conflicting multiplexer pins. Never change permissions or settings automatically. Use local sessions only. Use `--rex --tab` to target Rex explicitly. Bare `--tab` opens a tmux window inside tmux and can select Rex automatically outside tmux with `TERM_PROGRAM=rex`. Explicit `--sesh --tab` outside tmux in Rex is unsupported.
 
 Check `rex ls --json` when paths collide or creation is uncertain. After display failure, preserve worktrees and select the reported session ID manually or use the selection-only command. Never retry creation automatically. See the [sesh guide](https://arashi.haphazard.dev/workflows/sesh/).
 
