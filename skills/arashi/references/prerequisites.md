@@ -20,7 +20,7 @@ If `aw --version` fails, follow the current installation instructions at https:/
 | repository maintainer validation | Node.js | Required by this repository's validation scripts, not by installed local CLI use |
 | fuzzy session shortcuts | fzf | `fzf --version` |
 | plain tmux launch | tmux plus an active tmux client or session | `tmux -V` and a non-empty `TMUX` value |
-| sesh integration | tmux context and sesh | `tmux -V`, a non-empty `TMUX` value, and `sesh --help` |
+| sesh integration | tmux and sesh, or local Rex with Remote Control and sesh 2.36+ | `sesh --version` and either a non-empty `TMUX` or `rex --autostart=false session inspect "$REX_BLOCK" --json` |
 | Rex session | Live Rex pane and identified app with Remote Control | `command -v rex` and [Rex checks](session-shortcuts.md#rex-sessions) |
 | Herdr launch | Herdr and a reachable Herdr session/server | `herdr --version`; default workspace launch also needs a non-bare main checkout |
 | managed Kitty launch | Kitty 0.43+ with remote control permitted by the user's policy | `kitten --version` and existing Kitty `allow_remote_control` and password policy |
