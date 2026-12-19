@@ -47,7 +47,7 @@ aw switch --cd feature-auth
 # force launch behavior for one run while preserving a configured launcher
 aw switch --launch feature-auth
 
-# sesh mode inside tmux
+# sesh inside tmux (older versions supported) or local Rex (requires sesh 2.36+ within 2.x and Remote Control)
 aw switch --sesh
 
 # force plain tmux for this invocation
