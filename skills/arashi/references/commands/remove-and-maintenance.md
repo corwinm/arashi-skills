@@ -11,6 +11,8 @@ Use `aw finish` to assess **one configured coordinated workspace** before retiri
 ```bash
 # assess without cleanup; fetches relevant remote metadata into disposable state
 aw finish feature-auth --dry-run
+# Inspect individual operations and integration evidence
+aw finish feature-auth --dry-run --verbose
 aw finish feature-auth --dry-run --json
 
 # execute only after reviewing the assessment and consenting to required judgments/discards
