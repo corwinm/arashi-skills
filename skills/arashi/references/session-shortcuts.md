@@ -108,3 +108,7 @@ Default `aw list` output is the pipe-friendly path surface, so this composition 
 ## Completion criteria
 
 A shortcut succeeds when it selects the intended exact worktree, invokes one documented Arashi mode, and either opens/focuses that target or returns an actionable failure without trying another launcher. It must not mutate Git state, rewrite user launcher configuration, or persist one-shot launch flags.
+
+## T3 Code desktop
+
+Set `defaults.create.launch` and `defaults.switch.mode` to `"t3"` to open checkouts in the running desktop app with `t3 app <path>`. Arashi looks on PATH and in `~/.t3/bin`. Reserve `--t3 "task"` for an explicit agent handoff. Use `--no-launch` on create or `--cd` on switch to bypass the desktop default.

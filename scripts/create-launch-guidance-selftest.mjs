@@ -19,7 +19,7 @@ if (skillRootArgumentIndex >= 0 && !suppliedSkillRoot) {
 
 const expectedGuidance = [
   '"launch": "herdr"',
-  "`none`, `auto`, `sesh`, `herdr`, or `rex`",
+  "`none`, `auto`, `sesh`, `herdr`, `rex`, or `t3`",
   "independent `switch` boolean",
   "launch implies switch",
   "aw create feature-auth --launch",
@@ -40,7 +40,7 @@ const expectedGuidance = [
 const expectedContract = {
   schemaVersion: 1,
   canonicalField: "defaults.create.launch",
-  modes: ["none", "auto", "sesh", "herdr", "rex"],
+  modes: ["none", "auto", "sesh", "herdr", "rex", "t3"],
   absentMode: "none",
   switch: {
     field: "defaults.create.switch",
@@ -74,7 +74,7 @@ const expectedContract = {
     "opposite-explicit-launchers",
     "invalid-values",
   ],
-  jsonRestrictedModes: ["auto", "sesh", "herdr", "rex"],
+  jsonRestrictedModes: ["auto", "sesh", "herdr", "rex", "t3"],
   failurePreservesCreatedWorktrees: true,
 };
 
