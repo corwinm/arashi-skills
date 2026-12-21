@@ -81,12 +81,12 @@ function validateSkill(root, label) {
   const commands = readFileSync(join(root, "references", "commands", "switch-and-launch.md"), "utf8");
   assert.match(
     commands,
-    /defaults\.switch\.mode[^\n]*`auto`, `cd`, `launch`, `sesh`, `herdr`, and `rex`/,
+    /defaults\.switch\.mode[^\n]*`auto`, `cd`, `launch`, `sesh`, `herdr`, `rex`, and `t3`/,
     `${label} must keep the configured switch vocabulary unchanged`
   );
   assert.match(
     commands,
-    /defaults\.create\.launch[^\n]*`none`, `auto`, `sesh`, `herdr`, and `rex`/,
+    /defaults\.create\.launch[^\n]*`none`, `auto`, `sesh`, `herdr`, `rex`, and `t3`/,
     `${label} must keep the configured create launch vocabulary unchanged`
   );
   assert.doesNotMatch(

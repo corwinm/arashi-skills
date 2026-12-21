@@ -185,7 +185,7 @@ Use command defaults in `.arashi/config.json` to control post-create behavior an
 }
 ```
 
-For `defaults.create.launch`, choose `none`, `auto`, `sesh`, `herdr`, or `rex`. Omitting it has the built-in `none` behavior. The independent `switch` boolean still opts into or out of post-create selection, but launch implies switch: resolving `auto`, `sesh`, `herdr`, or `rex` always selects the newly created primary worktree even when `switch` is false or `--no-switch` is present. Conversely, `launch: "none"` does not suppress an independently enabled switch.
+For `defaults.create.launch`, choose `none`, `auto`, `sesh`, `herdr`, `rex`, or `t3`. Omitting it has the built-in `none` behavior. The independent `switch` boolean still opts into or out of post-create selection, but launch implies switch: resolving `auto`, `sesh`, `herdr`, `rex`, or `t3` always selects the newly created primary worktree even when `switch` is false or `--no-switch` is present. Conversely, `launch: "none"` does not suppress an independently enabled switch.
 
 Scope create defaults to the invocation host. Terminal invocations use only `defaults.create`. Editor-hosted invocations use only `defaults.editors.<host>.create` for the matching `vscode`, `cursor`, or `kiro` host and do not fall back to generic defaults or another editor host when that scope is absent. Explicit in-repo configuration takes priority; the separate optional user configuration fills unset fields. Implicit standalone create can use those optional user defaults with the same host selection, without creating an in-repo configuration file.
 Use one-off CLI overrides when one `aw create` run should differ from its matching configured scope:
@@ -206,9 +206,9 @@ Use `--rex` or `defaults.create.launch: "rex"` to open one fresh [Rex session](.
 
 Create launch precedence is `--tmux`, `--sesh`, `--herdr`, or `--rex` > `--launch` > `--no-launch` > matching configured `launch` > built-in `none`. An explicit launcher implies launch even with `--no-launch`. Combining explicit launchers is rejected before repository discovery or mutation. `--no-launch` suppresses a configured launcher when no explicit launcher is present. Switch precedence is resolved independently before launch-implies-switch is applied.
 
-Configured launch is unsupported with `create --json`: resolved `auto`, `sesh`, `herdr`, or `rex` returns one structured unsupported-mode error before repository discovery or worktree mutation, just like explicit launch flags. Resolved `none` may continue through normal non-interactive JSON create, with stdout remaining exactly one JSON document.
+Configured launch is unsupported with `create --json`: resolved `auto`, `sesh`, `herdr`, `rex`, or `t3` returns one structured unsupported-mode error before repository discovery or worktree mutation, just like explicit launch flags. Resolved `none` may continue through normal non-interactive JSON create, with stdout remaining exactly one JSON document.
 
-Automatic launch uses tmux → Herdr → cmux → integrated IDE → Kitty → terminal/platform selection and strict environment checks. Explicit `sesh`, `herdr`, or `rex` bypasses automatic context detection. Launch runs only after successful creation; launcher validation or process failure preserves every successfully created worktree, reports creation separately from launch failure, and does not fall back to another launcher. Paths and labels remain distinct process arguments rather than shell-interpolated command text.
+Automatic launch uses tmux → Herdr → cmux → integrated IDE → Kitty → terminal/platform selection and strict environment checks. Explicit `sesh`, `herdr`, `rex`, or `t3` bypasses automatic context detection. Launch runs only after successful creation; launcher validation or process failure preserves every successfully created worktree, reports creation separately from launch failure, and does not fall back to another launcher. Paths and labels remain distinct process arguments rather than shell-interpolated command text.
 
 If work starts before the right coordinated worktree exists, move compatible uncommitted edits into the target workspace:
 
@@ -232,7 +232,7 @@ For switch, `--tmux` conflicts with `--cd` and any explicit launcher in `--sesh`
 
 Both `switch --json --tmux` and `create --json --tmux` return one structured `JSON_UNSUPPORTED_FOR_MODE` document before context validation, conflicts, launch, hooks, or repository mutation. Switch retains its `launch` mode label; create retains its `interactive-or-launch` mode label. A missing tmux context therefore creates nothing. A `tmux new-window` process failure after successful create preserves successfully created worktrees and does not try another launcher.
 
-The configured vocabularies do not gain `tmux`: `defaults.switch.mode` still accepts only `auto`, `cd`, `launch`, `sesh`, `herdr`, and `rex`, while `defaults.create.launch` still accepts only `none`, `auto`, `sesh`, `herdr`, and `rex`. Configured `auto` can continue choosing plain tmux contextually.
+The configured vocabularies do not gain `tmux`: `defaults.switch.mode` still accepts only `auto`, `cd`, `launch`, `sesh`, `herdr`, `rex`, and `t3`, while `defaults.create.launch` still accepts only `none`, `auto`, `sesh`, `herdr`, `rex`, and `t3`. Configured `auto` can continue choosing plain tmux contextually.
 
 ## Inspect and open T3 handoffs
 

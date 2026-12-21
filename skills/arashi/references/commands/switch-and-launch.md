@@ -73,7 +73,7 @@ aw switch --launch --ignore-configured-launcher feature-auth
 Expected outcomes:
 
 - success-oriented commands above exit `0` and open the selected target in a new context; the explicitly labeled VS Code capability example exits nonzero with `TAB_DISPOSITION_UNSUPPORTED`
-- configured `defaults.switch.mode` is the single switch default and accepts `auto`, `cd`, `launch`, `sesh`, `herdr`, and `rex`; when omitted, Arashi keeps automatic launch behavior rather than preferring `cd`
+- configured `defaults.switch.mode` is the single switch default and accepts `auto`, `cd`, `launch`, `sesh`, `herdr`, `rex`, and `t3`; when omitted, Arashi keeps automatic launch behavior rather than preferring `cd`
 - contextual `auto` resolves in this order: tmux → Herdr → cmux → integrated IDE → Kitty → parent-shell `cd` → terminal application/platform fallback
 - in a cmux-managed terminal, automatic launch creates and focuses a cmux workspace at the exact selected worktree
 - Arashi recognizes cmux from a non-empty `CMUX_WORKSPACE_ID` or `CMUX_SURFACE_ID`; `CMUX_SOCKET_PATH` alone does not activate cmux behavior
@@ -86,8 +86,8 @@ Expected outcomes:
 - positively detected Kitty is automatic only, requires Kitty 0.43+ with permitted remote control, and reports `mode: "kitty"`; there is no explicit Kitty launcher flag, and `kitty` is not a persisted create or switch mode
 - once managed Kitty is selected, version, permission, state, duplicate, focus, or launch failure reports actionable `LAUNCH_FAILED` detail and does not fall back to another launcher
 - `aw switch --cd` changes the current shell directory when invoked through the installed shell wrapper; without shell integration it warns and does not launch an alternate context
-- `--launch` preserves a configured `sesh`, `herdr`, or `rex` launcher while forcing launch behavior
-- `--ignore-configured-launcher` alone bypasses only a configured `sesh`, `herdr`, or `rex` launcher; it preserves configured or contextual `auto`, `cd`, or `launch` behavior and does not independently force or prevent parent-shell `cd`
+- `--launch` preserves a configured `sesh`, `herdr`, `rex`, or `t3` launcher while forcing launch behavior
+- `--ignore-configured-launcher` alone bypasses only a configured `sesh`, `herdr`, `rex`, or `t3` launcher; it preserves configured or contextual `auto`, `cd`, or `launch` behavior and does not independently force or prevent parent-shell `cd`
 - The exact generic automatic-launch request is `--launch --ignore-configured-launcher`; explicit launcher and tab selectors remain authoritative and keep their prerequisite, failure, and no-fallback policy
 - `--repos` matches repository names first (exact match preferred)
 - `--repos` with no matches lists available child repositories
@@ -132,7 +132,7 @@ For WezTerm and Herdr, an empty or missing exact pane/workspace identifier is un
 Configured and implicit-standalone `switch --tab` and `create --tab` use the same resolver and failure semantics. Standalone invocations do not create or persist `.arashi` configuration; they use the already discovered standalone worktree layout without synthesizing configured defaults.
 
 Default Herdr launch continues to use `herdr worktree open` and requires a non-bare source checkout. `--tab --herdr` instead runs `herdr tab create` in the active workspace identified by `HERDR_WORKSPACE_ID` and does not require a non-bare source checkout.
-Configure the default with `"switch": { "mode": "auto" }`. For `defaults.switch.mode`, choose exactly one of `auto`, `cd`, `launch`, `sesh`, `herdr`, and `rex`:
+Configure the default with `"switch": { "mode": "auto" }`. For `defaults.switch.mode`, choose exactly one of `auto`, `cd`, `launch`, `sesh`, `herdr`, `rex`, and `t3`:
 
 For a personal switch default in either mode, use the separate optional `~/.arashi/config.json` file with required root version metadata and the full `defaults.switch` nesting:
 
@@ -150,7 +150,7 @@ Explicit repo configuration takes priority over user defaults. Do not create rep
 - `auto` prefers strictly detected managed contexts in the order tmux → Herdr → cmux → integrated IDE → Kitty, then uses parent-shell `cd` when shell integration is active, and otherwise continues to terminal application/platform fallback.
 - `cd` requests parent-shell switching. A configured `cd` warns and falls back to automatic launch when shell integration is unavailable; an explicit `--cd` instead warns without launching another context.
 - `launch` always enters automatic launcher selection and does not prefer `cd`.
-- `sesh`, `herdr`, and `rex` choose that explicit launcher regardless of detected context or shell integration.
+- `sesh`, `herdr`, `rex`, and `t3` choose that explicit launcher regardless of detected context or shell integration.
 Use `aw shell install` to enable parent-shell switching for bash, zsh, or fish, or `aw shell init <shell>` for manual setup.
 
 Precedence for create/switch launch behavior is: explicit flag > opt-out flag > config default > built-in default. `--tmux` is a per-invocation-only override: configured `auto` remains the persistent contextual path to plain tmux. In zero-config standalone and configured repositories alike, explicit tmux requires a non-empty trimmed `TMUX` and does not fall back after prerequisite or process failure.
@@ -159,9 +159,9 @@ For switch, `--tmux` conflicts with `--cd` and any explicit launcher in `--sesh`
 
 Both `switch --json --tmux` and `create --json --tmux` return one structured `JSON_UNSUPPORTED_FOR_MODE` document before context validation, conflicts, launch, hooks, or repository mutation. Switch retains its `launch` mode label; create retains its `interactive-or-launch` mode label. A missing tmux context therefore creates nothing. A `tmux new-window` process failure after successful create preserves successfully created worktrees and does not try another launcher.
 
-The configured vocabularies do not gain `tmux`: `defaults.switch.mode` still accepts only `auto`, `cd`, `launch`, `sesh`, `herdr`, and `rex`, while `defaults.create.launch` still accepts only `none`, `auto`, `sesh`, `herdr`, and `rex`. Configured `auto` can continue choosing plain tmux contextually.
+The configured vocabularies do not gain `tmux`: `defaults.switch.mode` still accepts only `auto`, `cd`, `launch`, `sesh`, `herdr`, `rex`, and `t3`, while `defaults.create.launch` still accepts only `none`, `auto`, `sesh`, `herdr`, `rex`, and `t3`. Configured `auto` can continue choosing plain tmux contextually.
 
-For switch, `--launch` forces launch while preserving a configured explicit launcher. `--ignore-configured-launcher` bypasses only configured `sesh`, `herdr`, or `rex`; it leaves configured `auto`, `cd`, and `launch` behavior intact. Do not combine switch `--herdr` with `--sesh` or an IDE launcher, or either Herdr flag with `--json`.
+For switch, `--launch` forces launch while preserving a configured explicit launcher. `--ignore-configured-launcher` bypasses only configured `sesh`, `herdr`, `rex`, or `t3`; it leaves configured `auto`, `cd`, and `launch` behavior intact. Do not combine switch `--herdr` with `--sesh` or an IDE launcher, or either Herdr flag with `--json`.
 ### cmux troubleshooting and agent safety
 
 - Do not invent or export `CMUX_WORKSPACE_ID` / `CMUX_SURFACE_ID` to force cmux behavior; run from an actual cmux-managed terminal.
@@ -202,7 +202,7 @@ aw switch --repos --path /path/to/child-worktree --t3 --prompt-file task.md
 - Keep ordinary discovery: default parent scope, `--repos` child-only, `--all` both; reject `--repos --all`. Dispatch only to the selected physical checkout, never its parent or siblings. Main checkouts are valid when discovered. Standalone uses its own worktrees and rejects both scope flags. `--path` is a Boolean declaring the positional argument exact; arbitrary directories and checkout subdirectories are not candidates. Ambiguous noninteractive/JSON selection fails instead of silently choosing; human mode may prompt.
 - Supply exactly one nonempty inline task or non-whitespace UTF-8 `--prompt-file <path>`, resolved relative to the original invocation CWD. Include the objective, decisions, context, and completion expectations: no conversation history is inferred.
 - All T3-only options require `--t3`: `--prompt-file`, `--permission`, `--t3-base-dir`, `--t3-cli`, `--t3-provider`, `--t3-model`, `--t3-effort`, and `--t3-intent`. No switch `--dry-run`, default task, or `--t3-profile` exists. Do not use create-only flags here.
-- Reject `--cd`, `--launch`, `--tab`, `--tmux`, `--sesh`, `--herdr`, `--rex`, `--vscode`, `--cursor`, and `--kiro` with T3. `--ignore-configured-launcher` is an accepted redundant opt-out. T3 bypasses configured/personal `auto`, `cd`, `launch`, `sesh`, `herdr`, and `rex`, managed context detection, and shell directory directives, with no launcher fallback. It creates no worktrees, moves no changes, installs no dependencies, and runs no create/setup hooks.
+- Reject `--cd`, `--launch`, `--tab`, `--tmux`, `--sesh`, `--herdr`, `--rex`, `--vscode`, `--cursor`, and `--kiro` with T3. `--ignore-configured-launcher` is an accepted redundant opt-out. T3 bypasses configured/personal `auto`, `cd`, `launch`, `sesh`, `herdr`, `rex`, and `t3`, managed context detection, and shell directory directives, with no launcher fallback. It creates no worktrees, moves no changes, installs no dependencies, and runs no create/setup hooks.
 - Deprecated compatibility metadata: T3 also rejects `--no-cd`; `--no-default-launch` is accepted but redundant. Prefer canonical spellings in automation.
 - Initial `--permission <mode>` accepts `approval-required`, `auto-accept-edits`, or `full-access`; omission is `full-access`, not the original conversation's permission or a T3 profile default. Other initial settings resolve per leaf CLI > invocation workspace > user configuration > native environment/catalog defaults, not destination configuration. Invalid applicable configuration fails even with overrides.
 - Select a running local environment with `--t3-base-dir <path>` or `defaults.t3.baseDir`; otherwise use `T3CODE_HOME`, then `~/.t3`. `--t3-cli <path>`/`defaults.t3.cli` overrides installed `t3`. Provider/model/effort follow live project > server selection and catalog defaults, with no hardcoded model; `--t3-provider <id>` must identify a configured instance or unambiguous driver, `--t3-model <model>` an available model/alias, and `--t3-effort <effort>` a supported effort.
